@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Clouds Korean";
+  src: url("/assets/dispatch/clouds-ko.woff") format("woff");
+  font-weight: 680;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF;
+}
+@font-face {
   font-family: Fraunces;
   src: url("/assets/dispatch/fraunces.woff2") format("woff2");
   font-weight: 100 900;
@@ -32,6 +39,7 @@
     color: var(--ivory);
     font:
       500 17px Fraunces,
+      "Clouds Korean",
       Georgia,
       serif;
   }
@@ -123,37 +131,23 @@
     margin: 0 0 calc(var(--unit) * 3);
     position: relative;
     animation: seat 0.32s var(--rise) backwards;
-  }
-  h1 span {
-    clip-path: inset(50%);
+    padding: 0.42em 0.1em 0.48em;
+    border-block: 1px solid #ffedbc94;
+    background: linear-gradient(90deg, transparent, #09232ccc 18%, #09232ccc 82%, transparent);
+    font-size: clamp(30px, calc(var(--panel) * 0.17), 105px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-shadow:
+      0 2px #57360d,
+      0 5px 12px #00131d;
     white-space: nowrap;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-  h1 img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1.77;
-    filter: drop-shadow(0 0.6vh 1vh #00171c8c);
-  }
-  h1::after {
-    content: "";
-    position: absolute;
-    top: 9%;
-    left: 32%;
-    width: 4%;
-    aspect-ratio: 1;
-    background: #ffffe6;
-    clip-path: polygon(0 50%, 43% 42%, 50% 0, 58% 42%, 100% 50%, 58% 57%, 50% 100%, 43% 57%);
-    animation: glint 5s infinite;
   }
   /* Hold the panorama and flecks behind Settings and during takeoff. */
   #loading:is([inert], :has(#menu[inert])) {
     #panorama,
     #motes i,
-    h1::after {
+    h1 {
       animation-play-state: paused;
     }
   }
@@ -633,6 +627,14 @@
   }
   #creator a:focus-visible {
     outline: 2px solid #ffdb97;
+  }
+  h1 > small {
+    display: block;
+    margin-top: 0.62em;
+    color: #ffe1a3;
+    font-size: clamp(11px, calc(var(--panel) * 0.041), 24px);
+    font-weight: 650;
+    letter-spacing: 0.04em;
   }
   #notice {
     position: fixed;
@@ -1157,6 +1159,7 @@
       h1 {
         width: min(36vw, 72dvh);
         margin: 0;
+        font-size: clamp(22px, 5vw, 43px);
       }
       #menu,
       #progress {

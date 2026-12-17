@@ -67,7 +67,7 @@ export function controls(
   function soundIcon() {
     const mute = !audible || !settings.masterVolume;
     speaker.classList.toggle('muted', mute);
-    speaker.title = mute ? 'Enable sound' : 'Mute sound';
+    speaker.title = mute ? '소리 켜기' : '음소거';
     speaker.setAttribute('aria-label', speaker.title);
   }
   function unlock(volumeChanged = false) {
@@ -90,12 +90,12 @@ export function controls(
     if (!mute) audio.chime();
   };
   function fullscreen() {
-    if (!document.fullscreenEnabled) return notice('Fullscreen unavailable');
+    if (!document.fullscreenEnabled) return notice('전체 화면을 사용할 수 없습니다');
     if (document.fullscreenElement) void document.exitFullscreen();
     else
       void document.documentElement
         .requestFullscreen()
-        .catch(() => notice('Fullscreen unavailable'));
+        .catch(() => notice('전체 화면을 사용할 수 없습니다'));
   }
   byId('full').hidden = !document.fullscreenEnabled;
   byId('full').onclick = () => {
@@ -134,8 +134,8 @@ export function controls(
     menu = show;
     if (show && !title) hud.press(3);
     releaseControls();
-    byId('paused').textContent = title ? 'Settings' : 'Flight Paused';
-    byId('resume').textContent = title ? 'Back' : 'Resume';
+    byId('paused').textContent = title ? '설정' : '비행 일시 정지';
+    byId('resume').textContent = title ? '돌아가기' : '계속 비행';
     byId('restart').hidden = byId('photo').hidden = title;
     byId('loading').style.pointerEvents = show ? 'none' : '';
     byId('menu').inert = byId('tools').inert = show;
@@ -169,7 +169,7 @@ export function controls(
     if (menu) panel(false);
     releaseControls();
     audio.chime('camera');
-    if (!touch) notice('Enter to save  ·  P to return');
+    if (!touch) notice('Enter 저장  ·  P 돌아가기');
     photo = true;
     loop.paused = true;
   }
@@ -181,7 +181,7 @@ export function controls(
     link.href = canvas.toDataURL('image/png');
     link.click();
     audio.chime('photo');
-    notice('Photo saved');
+    notice('사진을 저장했습니다');
   }
   let requested = false;
   function key(e: KeyboardEvent) {
@@ -299,7 +299,7 @@ export function controls(
     });
   }
   if (touch) {
-    game.setAttribute('aria-label', 'Somewhere in the Clouds. Drag to turn, climb or dive.');
+    game.setAttribute('aria-label', '구름 어딘가. 드래그하여 선회하거나 고도를 조절하세요.');
     byId('steer').onpointerdown = steer;
     byId('touch-pause').onclick = () => panel(true);
     byId('touch-repair').onclick = () => flight.tap('repair');
@@ -380,14 +380,14 @@ export function controls(
     label.append(input);
     byId(section).append(label);
   }
-  slider('tuning', 'fov', 'Field of view', 40, 78, 1);
-  slider('tuning', 'sensitivity', 'Steering sensitivity', 0.45, 1.5);
-  slider('tuning', 'hudScale', 'Instrument size', 0.75, 1.3);
-  slider('volume', 'masterVolume', 'Master');
-  slider('volume', 'engines', 'Engines');
-  slider('volume', 'effects', 'Effects');
-  slider('volume', 'ambience', 'Ambience');
-  slider('volume', 'music', 'Music');
+  slider('tuning', 'fov', '시야각', 40, 78, 1);
+  slider('tuning', 'sensitivity', '조종 감도', 0.45, 1.5);
+  slider('tuning', 'hudScale', '계기판 크기', 0.75, 1.3);
+  slider('volume', 'masterVolume', '전체 음량');
+  slider('volume', 'engines', '엔진음');
+  slider('volume', 'effects', '효과음');
+  slider('volume', 'ambience', '환경음');
+  slider('volume', 'music', '배경 음악');
   const reduced = byId('reduced') as HTMLInputElement;
   reduced.checked = settings.reduced;
   reduced.onchange = () => {
@@ -402,8 +402,7 @@ export function controls(
     changed('quality');
   };
   byId('fallback').hidden = backend === 'webgpu';
-  byId('credits').textContent =
-    `Somewhere in the Clouds · Original procedural models and sound · Three.js · ${backend}`;
+  byId('credits').textContent = `구름 어딘가 · 원작 절차적 모델 및 사운드 · Three.js · ${backend}`;
   void fetch(`${import.meta.env.BASE_URL}credits.json`)
     .then((r) => r.json())
     .then((data) => {
@@ -435,10 +434,10 @@ export function controls(
       lost = loop.paused = true;
       byId('cause').textContent =
         p.contactKind === 'aircraft'
-          ? 'Midair collision'
+          ? '공중 충돌'
           : p.contactKind === 'ground'
-            ? 'Hard landing'
-            : 'Airframe wrecked';
+            ? '충격 착륙'
+            : '기체 파손';
       reveal(loss, true);
       byId('retry').focus();
     }
