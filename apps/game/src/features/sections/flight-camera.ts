@@ -86,7 +86,7 @@ export class FlightCamera {
     // the camera back around the other side of a moving aircraft.
     this.target = this.yaw.value;
     if (this.mode !== 1) this.target += wrap(this.heading - this.target);
-    return this.mode === 1 ? 'Orbit camera' : this.mode === 2 ? 'Close chase' : 'Chase camera';
+    return this.mode === 1 ? '회전 시점' : this.mode === 2 ? '근접 추적 시점' : '추적 시점';
   }
 
   step(p: Player, dt: number, boost: number) {
