@@ -85,6 +85,23 @@
       "date_added": "2026-12-14"
     },
     {
+      "id": "clouds-ko",
+      "files": [
+        "apps/game/public/assets/dispatch/clouds-ko.woff"
+      ],
+      "title": "Clouds Korean",
+      "author": "Adobe (Noto Serif KR)",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org/",
+      "source_url": "https://github.com/notofonts/noto-cjk/tree/main/Serif",
+      "changes": "Renamed 680-weight subset containing Hangul used by the Korean UI and HUD.",
+      "attribution_required": true,
+      "credit_line": "Clouds Korean: Hangul subset of Noto Serif KR, © 2017–2024 Adobe, SIL Open Font License 1.1.",
+      "license_file": "apps/game/public/licenses/clouds-ko-OFL.txt",
+      "used_for": "Korean menu and instruments",
+      "date_added": "2026-12-17"
+    },
+    {
       "id": "courier-flight-effects",
       "files": [
         "apps/game/src/features/world/flight-effects.ts",

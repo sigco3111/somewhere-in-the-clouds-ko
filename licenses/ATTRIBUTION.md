@@ -7,6 +7,7 @@ file. The game ships the credits file the registry names in `credits_out`.
 
 | Asset | Credit line | Licence | Licence text | Source |
 |---|---|---|---|---|
+| Clouds Korean (`apps/game/public/assets/dispatch/clouds-ko.woff`) | Clouds Korean: Hangul subset of Noto Serif KR, © 2017–2024 Adobe, SIL Open Font License 1.1. | OFL-1.1 | `apps/game/public/licenses/clouds-ko-OFL.txt` | https://github.com/notofonts/noto-cjk/tree/main/Serif |
 | Earcut 3.0.2 (`apps/game/public/licenses/earcut-LICENSE.txt`) | Earcut, copyright 2024 Mapbox. ISC license. | ISC | `apps/game/public/licenses/earcut-LICENSE.txt` | https://github.com/mapbox/earcut/tree/v3.0.2 |
 | Fraunces (`apps/game/public/assets/dispatch/fraunces.woff2`) | Fraunces © 2020 The Fraunces Project Authors, SIL Open Font License 1.1 | OFL-1.1 | `apps/game/public/licenses/fraunces-OFL.txt` | https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5.3.1/files/fraunces-latin-wght-normal.woff2 |
 | Three.js r187 (`apps/game/public/licenses/three-LICENSE.txt`) | Three.js, copyright 2010–2026 Three.js authors. MIT license. | MIT | `apps/game/public/licenses/three-LICENSE.txt` | https://github.com/mrdoob/three.js/tree/r187 |
