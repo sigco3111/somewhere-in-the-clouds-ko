@@ -1046,9 +1046,7 @@ export function instruments(
       ttl === 0
     ) {
       c.globalAlpha = Math.min(1, p.elapsed * 2, 7 - p.elapsed);
-      prompt(
-        'A D   Turn     ·     ↑ ↓   Climb / dive     ·     Space   Boost     ·     E   Autopilot',
-      );
+      prompt('A / D 선회  ·  ↑ / ↓ 고도 조절  ·  Space 부스트  ·  E 자동 조종');
       c.globalAlpha = 1;
     }
     if (!p.dead && (!p.active || p.assist)) {
