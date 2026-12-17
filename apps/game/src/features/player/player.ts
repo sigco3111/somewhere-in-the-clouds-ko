@@ -129,7 +129,7 @@ export class Player {
     return TOUR[this.waypoint]?.position ?? DOCK;
   }
   get leg() {
-    return TOUR[this.waypoint]?.label ?? 'Dock at Brasswick';
+    return TOUR[this.waypoint]?.label ?? '브래스윅 부두에 착륙';
   }
   private cancelAssist() {
     this.assist = false;
