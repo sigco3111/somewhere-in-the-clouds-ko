@@ -1,45 +1,85 @@
-# Somewhere in the Clouds
+# 구름 어딘가
 
-Pilot a steam courier through a miniature world of floating islands in this single-player browser game.
+> 증기 배달기를 타고 구름 위의 도시로 향하는 3D 브라우저 비행 게임.
 
-**[Play in your browser](https://georgevibing.github.io/somewhere-in-the-clouds/)** · Drag to steer on your phone, or tap **Scenic Flight** for a guided tour. On desktop, press **W** to fly or **T** for the tour.
+[한국어판 플레이](https://sigco3111.github.io/somewhere-in-the-clouds-ko/) · [원작 저장소](https://github.com/georgevibing/somewhere-in-the-clouds) · [원작 플레이](https://georgevibing.github.io/somewhere-in-the-clouds/) · [영문 원본 README](README.en.md)
 
-![A red steam courier at Old Quay, with a passenger airship crossing the sunset above Brasswick](docs/screenshots/old-quay.webp)
+![구름 어딘가 한국어판 메인 메뉴](docs/screenshots/ko-desktop-title.webp)
 
-## The Brasswick Run
+## 브래스윅 배달
 
-Leave **Old Quay** as a passenger airship crosses your path. Look for the great gear turning above the city, line up with the lamps at **Brasswick Docks** and slow below 50 km/h to berth.
+옛 부두에서 이륙하세요. 여객 비행선이 지나가면 도시 위의 거대한 톱니바퀴와 HUD의 금색 표식을 찾아 브래스윅 부두로 향합니다. 속도를 **50 km/h 미만**으로 낮추고 갑판 위 약 5 m 높이에서 빛나는 착륙 링에 진입하면 배달이 끝납니다. 다시 이륙하면 외곽 섬, 과수원, 고가교와 폭포를 자유롭게 둘러볼 수 있습니다.
 
-Take off again to explore. Skim the orchards, duck under the viaduct or follow the river to where it spills into the clouds.
+직접 조종하기 어렵다면 첫 화면의 **관광 비행**을 선택하세요. 24개 경유점을 따라 구름, 고가교, 외항과 폭포를 지나 부두로 향합니다. 일반 비행 중의 **자동 조종**은 관광 코스가 아니라 부두로 향하는 직접 보조입니다. 임의의 위치에서 장애물을 모두 피하는 기능은 아니므로 부두 쪽 접근로를 먼저 확인하세요.
+
+![한국어 계기판과 시내 비행](docs/screenshots/ko-desktop-flight.webp)
 
 <p align="center">
-  <img src="docs/screenshots/pilot.webp" width="49%" alt="A goggled pilot in a red scarf at the controls">
-  <img src="docs/screenshots/brasswick.webp" width="49%" alt="Approaching the glowing landing ring between the viaduct and the waterfall">
+  <img src="docs/screenshots/ko-mobile-flight.webp" width="31%" alt="390 px 모바일 화면의 관광 비행과 터치 조작">
+  <img src="docs/screenshots/ko-mobile-settings.webp" width="31%" alt="모바일 한국어 조작법과 설정">
 </p>
 
-## Take off
+## 조작법
 
-Use Python 3.8+, Node.js 22.12+ and pnpm 12.29.0. Install Git LFS before cloning, or run `git lfs pull` if you cloned without it.
+| PC | 동작 |
+| --- | --- |
+| `W` / `S` | 이륙·출력 증가 / 출력 감소 |
+| `A` / `D` 또는 `←` / `→` | 좌우 선회 |
+| `↑` / `↓`, 마우스 드래그 | 상승 / 하강, 또는 두 축 조종 |
+| `T` | 옛 부두에서 관광 비행 시작 |
+| `E` 또는 `2` | 자동 조종 켜기 / 끄기 |
+| `Space` / `1` | 증기 부스트 / 기체 수리 |
+| `C` 또는 `3` | 추적, 회전, 근접 추적 시점 전환 |
+| `Esc` / `F` / `H` | 조작법과 설정 / 전체 화면 / 계기판 숨기기 |
+| `P`, `Enter`, `P` 또는 `Esc` | 사진 모드 / PNG 저장 / 비행 복귀 |
 
-Run these commands from the project root. On Windows, use Git for Windows and replace `./dev` with `.\dev.cmd`.
+**터치:** 화면이나 조종 패드를 드래그합니다. 위로 밀면 상승, 아래로 밀면 하강합니다. 가속·감속 버튼을 길게 누르면 출력이 바뀌고, 놓으면 그 상태를 유지합니다. 자동 버튼을 누르면 부두로 향하며, 방향이나 속도를 직접 조절하면 수동으로 돌아옵니다. 가로로 돌리면 더 넓게 볼 수 있습니다.
+
+## 구현된 시스템 상세
+
+- **비행과 충돌:** 기수 방향과 실제 속도 벡터가 따로 움직입니다. 기체가 빠르게 움직일 때 이동을 나눠 지형 충돌 박스와 비행선의 이동 충돌체를 검사합니다. 충돌 위치와 상대 속도에 따라 반동, 손상, 파편이 달라집니다. 수리는 최대 내구도의 45%를 회복하며 재사용 대기 시간은 12초입니다.
+- **착륙과 복구:** 계기판의 목표 거리, 방위, 착륙 링을 보고 접근합니다. 접안 완료를 브라우저에 기록하고 이후 다시 출발할 수 있습니다. 치명적 충돌 뒤에는 마지막 안전 위치를 확인하고, 막혀 있다면 해당 구간의 출발 지점으로 돌아갑니다.
+- **도시와 날씨:** 고가교, 절벽, 항구, 주거지와 운항 중인 비행선을 3D 장면으로 구성합니다. 구름층은 시야뿐 아니라 하층 구름에서의 양력에도 영향을 줍니다. 증기, 충격 파편, 날개 끝의 소용돌이, 창문과 항구의 조명이 비행 상태에 반응합니다.
+- **계기판과 설정:** 게임 장면과 별도 Canvas에 속도·고도·방위·증기량·기체 상태·거리와 임무 안내를 표시합니다. 모바일은 간소화된 HUD를 사용합니다. 조종 감도, 시야각, 계기판 크기, 그래픽 품질, 소리와 화면 움직임 감소를 설정할 수 있습니다.
+- **사진 및 소리:** 사진 모드는 비행을 멈추고 계기판을 제외한 3D 장면을 PNG로 저장합니다. Web Audio가 엔진, 증기, 환경음, 효과음과 음악을 브라우저에서 만들며 첫 입력에서 재생이 활성화됩니다.
+
+## 한국어판 범위
+
+제목과 시작 메뉴, 초기화 및 오류 안내, 일시 정지와 설정, PC·터치 조작법, 사진 모드, 비행 실패, 카메라 전환 안내, HUD, 배달과 관광 비행 안내를 번역했습니다. 한글 문자를 포함한 전용 서체 서브셋을 로컬에서 읽으며 원작의 라틴 서체, 게임 동작, 저장소 이력, 내부 ID와 원저작자 표기는 유지했습니다. 영문 원작 제목, 원저작자·서드파티 크레딧 및 개발자 전용 화면은 원문을 유지합니다.
+
+## 기술 상세
+
+| 구성 | 구현 |
+| --- | --- |
+| 시뮬레이션 | `core/loop.ts`의 60 Hz 고정 스텝과 렌더 보간. 게임 상태는 이동·지형·항로 처리와 UI 반응을 분리합니다. |
+| 렌더링 | TypeScript, Three.js r187, WebGPU 및 WebGL2 대체 경로. 장면 색·깊이와 구름 볼륨을 결합하고, 거리와 품질에 맞춰 렌더 비용을 조절합니다. |
+| 모바일 | Apple 모바일 프로필은 WebGL2를 사용합니다. 장면 픽셀과 그림자 해상도를 줄이며 HUD는 별도 해상도로 그립니다. 조종 패드와 가속 버튼이 서로 다른 터치 입력을 유지합니다. |
+| 로딩 | 텍스처용 Web Worker를 사용하고, 실행할 수 없는 환경에서는 메인 스레드로 폴백합니다. 부두 철물 GLB는 Vite 빌드에서 압축하며 브라우저가 풀어 읽습니다. |
+| 배포 | Vite 정적 빌드의 상대 경로(`base: './'`)로 GitHub Pages 하위 경로를 지원합니다. `LICENSE.txt`, `credits.json`과 글꼴·라이브러리 고지가 함께 배포됩니다. |
+| 로컬 저장 | 버전이 있는 JSON 슬롯으로 설정과 접안 완료를 저장합니다. 저장소를 쓸 수 없으면 메모리를 사용합니다. |
+
+`apps/game/src/boot/`는 초기화, `core/`는 루프·입력·저장·라우팅, `features/`는 기체·시내·교통·임무·계기판, `platform/`은 브라우저 입력·소리·메뉴, `render/`는 렌더러와 구름을 담당합니다.
+
+## 로컬에서 실행
+
+선행 도구: **Git LFS, Python 3.8+, Node.js 22.12+, pnpm 12.29.0**. Git LFS가 설치되지 않은 상태에서 복제했다면 먼저 `git lfs install`과 `git lfs pull`을 실행하세요.
 
 ```sh
+git clone https://github.com/sigco3111/somewhere-in-the-clouds-ko.git
+cd somewhere-in-the-clouds-ko
+git lfs pull
 ./dev setup
 ./dev up --open
 ```
 
-Press **W** to fly, **E** for autopilot or **T** for a guided scenic flight. Press **Esc** for controls and settings.
+Windows에서는 Git for Windows를 설치하고 `./dev` 대신 `.\dev.cmd`를 사용하세요. `pnpm --dir apps/game build`로 `apps/game/dist/`를 만들고, `pnpm --dir apps/game test`로 단위 테스트를 실행합니다. WebGPU는 HTTPS 또는 localhost에서 사용합니다. 실행이 어려우면 하드웨어 가속을 확인하거나 URL에 `?webgl=1`을 붙여 WebGL2로 비교하세요.
 
-## How it works
+## 확인한 것과 남은 것
 
-The game builds the aircraft, city and weather in TypeScript with Three.js. It uses WebGPU with a WebGL2 fallback and synthesizes the music and engine sounds in the browser.
+- 원작 공개 페이지를 Chromium에서 실행해 이륙 및 비행을 확인했습니다. 원작은 배달·접안·관광 비행·자유 비행이 있는 플레이 가능한 초기판이며, 화물 인계 및 임의 위치의 장애물 회피 등은 원작의 후속 과제입니다.
+- 한국어판 로컬 빌드, 단위 테스트 83개, 데스크톱 1120 px과 모바일 에뮬레이션 390 px의 시작·설정·비행 화면을 확인했습니다. README 이미지는 같은 한국어 빌드를 직접 실행해 캡처했습니다.
+- 브라우저 테스트는 Chromium의 WebGL2 경로입니다. WebGPU 장기 비행, 실기기 Safari 및 게임패드는 별도로 확인하지 않았습니다.
 
-[Flight guide](docs/FLIGHT_GUIDE.md) · [Architecture](docs/architecture.md) · [Asset credits](licenses/ATTRIBUTION.md)
+## 라이선스와 원작
 
-## License
-
-The game code and original assets use the [MIT license](LICENSE). See [licensing details](docs/ASSET_PIPELINE.md#licensing) for Three.js, Earcut, the Fraunces font, the Blender script and the AI-generated artwork.
-
----
-
-[Follow @georgevibing on X for more](https://x.com/georgevibing)
+원작: [georgevibing과 기여자들](https://github.com/georgevibing/somewhere-in-the-clouds). 원작 코드·문서·원본 에셋의 [MIT 라이선스](LICENSE)를 보존합니다. 별도 라이선스가 적용되는 Three.js, Earcut, Fraunces, Blender 스크립트 및 생성 이미지의 조건은 [원작 에셋 문서](docs/ASSET_PIPELINE.md#licensing)와 [크레딧](licenses/ATTRIBUTION.md)을 참고하세요. 한국어 글꼴은 Noto Serif KR에서 필요한 한글만 추출한 Clouds Korean으로, [SIL OFL 1.1](apps/game/public/licenses/clouds-ko-OFL.txt)을 따릅니다.
