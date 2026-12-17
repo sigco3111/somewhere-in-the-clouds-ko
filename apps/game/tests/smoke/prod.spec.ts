@@ -26,7 +26,7 @@ test('the production build boots without the dev harness', async ({ page }) => {
   await expect(page.locator('#start')).toBeVisible();
   await expect(page.locator('#quality')).toHaveValue('2');
   await page.waitForFunction(() => window.__game?.draws === 0);
-  const follow = page.getByRole('link', { name: /Follow @georgevibing/ });
+  const follow = page.getByRole('link', { name: /원작자 @georgevibing 팔로우/ });
   const profile = 'https://x.com/georgevibing';
   await expect(follow).toHaveAttribute('href', profile);
   await page.context().route(profile, (route) => route.fulfill({ body: 'Profile' }));
@@ -37,7 +37,7 @@ test('the production build boots without the dev harness', async ({ page }) => {
   await tab.close();
   await expect(page.locator('#start')).toBeVisible();
   await page.click('#settings');
-  await expect(page.locator('#paused')).toHaveText('Settings');
+  await expect(page.locator('#paused')).toHaveText('설정');
   await expect(follow).toBeVisible();
   await page.keyboard.press('Escape');
   await page.click('#start');
@@ -45,8 +45,8 @@ test('the production build boots without the dev harness', async ({ page }) => {
   expect(await page.evaluate(() => window.__game?.draws)).toBeGreaterThan(0);
   await expect(page.locator('#loading')).toBeHidden();
   await expect(follow).toBeVisible();
-  await expect(page).toHaveTitle('Somewhere in the Clouds');
-  await expect(page.locator('#loading h1')).toHaveText('Somewhere in the Clouds');
+  await expect(page).toHaveTitle('구름 어딘가');
+  await expect(page.locator('#loading h1')).toContainText('구름 어딘가');
   const license = await page.request.get('./LICENSE.txt');
   expect(await license.text()).toContain('MIT License');
   const earcut = await page.request.get('./licenses/earcut-LICENSE.txt');

@@ -27,7 +27,7 @@ test('manual takeoff, bank and boost, pause, resize and resume', async ({ page }
   await page.keyboard.press('Escape');
   await expect(page.locator('#pause')).toBeVisible();
   await expect(page.locator('#reduced')).toBeChecked();
-  await expect(page.locator('#credits')).toContainText('Somewhere in the Clouds');
+  await expect(page.locator('#credits')).toContainText('구름 어딘가');
   const paused = await waitReady(page);
   expect(paused.z).toBeLessThan(initial.z ?? 0);
   await page.setViewportSize(software ? { width: 640, height: 400 } : { width: 1152, height: 768 });
