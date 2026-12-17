@@ -78,13 +78,14 @@ async function boot() {
   const basin = async () => {
     const [castings] = await Promise.all([
       loadIronwork(),
-      stage(6, 'Unpacking the flight kit…'),
+      stage(6, '비행 장비를 준비하는 중…'),
       ...Array.from(document.querySelectorAll<HTMLImageElement>('#loading img'), (img) =>
         img.decode(),
       ),
       document.fonts.load('650 20px Fraunces'),
+      document.fonts.load('680 22px Clouds Korean', '구름 어딘가').catch(() => []),
     ]);
-    await stage(32, 'Building Brasswick…');
+    await stage(32, '브래스윅을 만드는 중…');
     return buildScene(
       settings,
       castings,
@@ -104,7 +105,7 @@ async function boot() {
     flinch.decode(),
   ]);
   const { scene, camera, player, traffic } = world;
-  await stage(56, 'Lighting the harbour…');
+  await stage(56, '항구에 불을 켜는 중…');
   retryGraphics = device.backend === 'webgpu';
   const gfx = createGfx(
     device,
@@ -167,11 +168,11 @@ async function boot() {
       if (!player.dead && input.justPressed('interact')) hud.press(1);
       if (!player.dead && input.justPressed('repair') && (player.repair || player.health === 1)) {
         audio.chime('denied');
-        hud.notify(player.repair ? 'Repair kit recharging' : 'Airframe intact');
+        hud.notify(player.repair ? '수리 도구 재사용 대기 중' : '기체에 이상이 없습니다');
       }
       if (!player.dead && input.justPressed('interact') && player.cleared) {
         audio.chime('denied');
-        hud.notify('Autopilot off in free flight');
+        hud.notify('자유 비행 중에는 자동 조종을 사용할 수 없습니다');
       }
       if (player.active || player.elapsed > 0) flightClock += dt;
       traffic.update(flightClock, t);
@@ -263,8 +264,7 @@ async function boot() {
   gfx.renderer.onDeviceLost = () => {
     loop.paused = true;
     if (!game.ready && retryWebGL()) return;
-    byId('fatal').textContent =
-      'Graphics device lost. Reload the page to restart Somewhere in the Clouds.';
+    byId('fatal').textContent = '그래픽 장치 연결이 끊겼습니다. 새로고침하여 다시 시작하세요.';
   };
   window.addEventListener('pagehide', (event) => {
     if (event.persisted) return;
@@ -288,19 +288,19 @@ async function boot() {
   // defer that geometry until arrival to lower peak startup memory.
   retryGraphics = gfx.backend === 'webgpu';
   if (!touch) {
-    await stage(70, 'Warming the boilers…');
+    await stage(70, '보일러를 데우는 중…');
     world.frame(0, 1, inspect);
     world.renderArrival(() => gfx.render(0));
     await gfx.presentLoadingFrame();
   }
-  await stage(91, 'Clearing the runway…');
+  await stage(91, '이륙로를 정리하는 중…');
   loop.advanceTo(0);
   // Populate the instrument caches while the title still covers the scene,
   // including when a development flight skips the menu.
   ui.prepareInstruments(camera);
   await gfx.presentLoadingFrame();
   retryGraphics = false;
-  await stage(100, 'Cleared for takeoff');
+  await stage(100, '이륙 준비 완료');
   ui.ready(!!skip, camera);
   if (!launch.capture) stop = runRealtime(loop, launch.fixedFps, gfx.sample);
   game.ready = true;
@@ -313,6 +313,6 @@ boot().catch((err: unknown) => {
   if (!el) return;
   const reason = err instanceof Error ? err.message : String(err);
   el.textContent = document.body.classList.contains('touch')
-    ? `Flight could not start. Try opening the link directly in Safari or Chrome. ${reason}`
-    : `Could not start Somewhere in the Clouds. Check hardware acceleration and reload. ${reason}`;
+    ? `비행을 시작할 수 없습니다. Safari나 Chrome에서 링크를 직접 열어 보세요. ${reason}`
+    : `게임을 시작할 수 없습니다. 브라우저의 하드웨어 가속을 확인한 뒤 새로고침하세요. ${reason}`;
 });
