@@ -2,6 +2,15 @@
   "_generated": "by tools/assets/registry.py from licenses/asset_licenses.json; do not edit",
   "required": [
     {
+      "title": "Clouds Korean",
+      "author": "Adobe (Noto Serif KR)",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org/",
+      "source": "https://github.com/notofonts/noto-cjk/tree/main/Serif",
+      "credit": "Clouds Korean: Hangul subset of Noto Serif KR, © 2017–2024 Adobe, SIL Open Font License 1.1.",
+      "license_file": "licenses/clouds-ko-OFL.txt"
+    },
+    {
       "title": "Earcut 3.0.2",
       "author": "Mapbox",
       "license": "ISC",
