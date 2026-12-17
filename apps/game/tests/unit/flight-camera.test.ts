@@ -88,7 +88,7 @@ it('preserves the same poses across display rates, reversals and paused redraws'
 
 it('blends each camera switch and resets directly behind a new flight heading', () => {
   const { player, rig, render, step } = cruise();
-  for (const mode of ['Orbit camera', 'Close chase', 'Chase camera', 'Orbit camera']) {
+  for (const mode of ['회전 시점', '근접 추적 시점', '추적 시점', '회전 시점']) {
     const previous = render().clone();
     expect(rig.cycle()).toBe(mode);
     step();
@@ -116,7 +116,7 @@ it('holds the opening until an idle pilot requests orbit, then blends out withou
   expect(opening.position.length()).toBeLessThan(1e-8);
   expect(opening.rotation.x).toBeCloseTo(-0.07);
   expect(opening.rotation.y).toBeCloseTo(0);
-  expect(rig.cycle()).toBe('Orbit camera');
+  expect(rig.cycle()).toBe('회전 시점');
   for (let tick = 0; tick < 2 * SIM_HZ; tick++) {
     step();
     const camera = render();
