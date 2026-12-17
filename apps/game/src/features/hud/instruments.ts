@@ -239,7 +239,7 @@ export function instruments(
   ) {
     c.textAlign = align;
     c.textBaseline = 'middle';
-    c.font = `680 ${size}px Fraunces, Georgia, serif`;
+    c.font = `680 ${size}px Fraunces, "Clouds Korean", Georgia, serif`;
     c.lineWidth = 2.85;
     c.strokeStyle = '#1f130eb0';
     c.strokeText(text, x, y);
@@ -355,7 +355,7 @@ export function instruments(
     });
   });
   const needle = new Path2D('M -12 -4 L 53 0 L -12 4 Z');
-  const metres = new Intl.NumberFormat('en-US');
+  const metres = new Intl.NumberFormat('ko-KR');
   function gauges() {
     gaugeFace();
     local(100, height - 83, 0, () => {
@@ -372,7 +372,7 @@ export function instruments(
   // 820 units plus another 228 at each end for the visible half-width.
   const compassStrip = panel('center', 0, 1320, 60, () => {
     const x = width / 2;
-    const names = ['N', 'E', 'S', 'W'];
+    const names = ['북', '동', '남', '서'];
     shadow();
     for (let i = -15; i <= 15; i++) {
       const offset = i * 41;
@@ -569,7 +569,7 @@ export function instruments(
           );
         box(-15, 31, 30, 22, 4, '#c7a677', ink, 2);
         c.fillStyle = ink;
-        c.font = 'bold 17px Fraunces, Georgia';
+        c.font = 'bold 17px Fraunces, "Clouds Korean", Georgia';
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.fillText(['1', '2', '3', 'Esc'][i] ?? '', 0, 43);
@@ -634,7 +634,7 @@ export function instruments(
     cooling = false,
     moored = false;
   const highlight = [0, 0, 0, 0];
-  const hoverNames = ['Repair airframe', 'Autopilot', 'Change camera', 'Pause flight'];
+  const hoverNames = ['기체 수리', '자동 조종', '시점 전환', '일시 정지'];
   function notify(text: string, tint = gold, length = 1.65) {
     message = text;
     accent = tint;
@@ -671,18 +671,18 @@ export function instruments(
       flinch = 0.84;
       const cause =
         p.contactKind === 'aircraft'
-          ? 'Midair collision'
+          ? '공중 충돌'
           : p.contactKind === 'ground'
-            ? 'Hard landing'
-            : 'Collision';
+            ? '충격 착륙'
+            : '충돌';
       if (p.dead) ttl = 0;
-      else notify(`${cause}  ·  ${Math.round(p.health * 100)}% hull`, '#ff9874', 2);
-    } else if (p.repair > cooldown) notify('Airframe patched', '#9ff9d9');
-    else if (!p.dead && !p.repair && cooldown > 0) notify('Repair kit ready', '#9ff9d9');
+      else notify(`${cause}  ·  ${Math.round(p.health * 100)}% 기체`, '#ff9874', 2);
+    } else if (p.repair > cooldown) notify('기체 수리 완료', '#9ff9d9');
+    else if (!p.dead && !p.repair && cooldown > 0) notify('수리 도구 준비 완료', '#9ff9d9');
     else if (p.cooling !== cooling)
-      notify(p.cooling ? 'Rebuilding steam' : 'Steam ready', '#9ce5ff');
+      notify(p.cooling ? '증기 충전 중' : '증기 충전 완료', '#9ce5ff');
     else if (!p.dead && !p.docked && p.assist !== assisted)
-      notify(p.assist ? (p.touring ? 'Scenic flight' : 'Autopilot engaged') : 'Manual control');
+      notify(p.assist ? (p.touring ? '관광 비행' : '자동 조종 시작') : '수동 조종');
     if (p.docked && !moored) ttl = 0;
     if (!p.dead) flinch = Math.max(0, flinch - dt);
     hit = p.hitId;
@@ -695,7 +695,7 @@ export function instruments(
     if (boost > 0.004 || p.cooling) {
       c.globalAlpha = p.cooling ? 0.88 : boost;
       shadow();
-      label(p.cooling ? 'Recharging' : 'Boost', 192, 106, 19, 'left', '#adf0ff');
+      label(p.cooling ? '충전 중' : '부스트', 192, 106, 19, 'left', '#adf0ff');
       shadow(false);
       c.globalAlpha = 1;
     }
@@ -764,8 +764,7 @@ export function instruments(
   function feedback() {
     actionStrip();
     const hint =
-      hoverNames[hoverIndex] ??
-      (p.active && !p.repair && p.health < 0.8 ? '1   Repair airframe' : '');
+      hoverNames[hoverIndex] ?? (p.active && !p.repair && p.health < 0.8 ? '1  기체 수리' : '');
     if (hint) {
       shadow();
       label(hint, width - 160, height - 135, 21);
@@ -777,7 +776,8 @@ export function instruments(
       const close = settings.reduced ? 0 : Math.max(0, 1 - ttl / 0.25) ** 2;
       c.globalAlpha = Math.min(1, elapsed * 14, ttl * 5);
       local(width / 2, hintY - 61 + 20 * (1 - open) + 18 * close, 0, () => {
-        const w = Math.max(216, message.length * 12 + 82);
+        c.font = '680 22px Fraunces, "Clouds Korean", Georgia, serif';
+        const w = Math.max(216, c.measureText(message).width + 82);
         c.scale(0.72 + 0.28 * open - 0.22 * close, 0.64 + 0.36 * open - 0.3 * close);
         box(-w / 2, -24, w, 48, 22, '#0c222eee', accent, 1.7);
         for (const side of [-1, 1]) {
@@ -806,9 +806,9 @@ export function instruments(
       local(0, 76 + 16 * (1 - text), 0, () => {
         c.scale(0.92 + 0.08 * text, 0.85 + 0.15 * text);
         c.globalAlpha *= Math.min(1, text);
-        label('Brasswick Docks', 0, 0, 45);
+        label('브래스윅 부두', 0, 0, 45);
         box(-158, 28, 316, 44, 21, '#102733ed', gold, 2);
-        label('Delivery complete', 0, 50, 24, 'center', '#ffe097');
+        label('배달 완료', 0, 50, 24, 'center', '#ffe097');
         for (const side of [-1, 1]) {
           line(161 * side, 50, (161 + 54 * open) * side, 50, gold, 2);
           diamond((172 + 56 * open) * side, 50, 0.72);
@@ -862,20 +862,20 @@ export function instruments(
   }
   function instruction() {
     return p.outside
-      ? 'Strong winds · Turn back'
+      ? '강풍 주의 · 돌아가세요'
       : p.touring
         ? p.leg
         : p.health <= 0
-          ? 'Airframe lost'
+          ? '기체 파손'
           : p.docked
-            ? 'Docked at Brasswick'
+            ? '브래스윅 부두 착륙 완료'
             : p.cleared
-              ? 'Explore the outer islands'
+              ? '바깥쪽 섬 탐험'
               : p.distance < 150
                 ? p.speed > 14
-                  ? 'Slow to 50 km/h at the ring'
-                  : 'Align with the landing ring'
-                : 'Land at Brasswick Docks';
+                  ? '착륙 링에서 50 km/h 미만으로 감속'
+                  : '착륙 링에 기수 정렬'
+                : '브래스윅 부두에 착륙';
   }
   // Keep the instrument artwork cached at its own scale, and paint the
   // readouts in CSS pixels. Thumb controls occupy the two lower corners.
@@ -902,15 +902,15 @@ export function instruments(
     const heading = wrap(bearing(destination.x - p.pos.x, destination.z - p.pos.z) - p.heading);
     const direction = Math.abs(heading) < 0.22 ? '' : heading < 0 ? '← ' : '→ ';
     const order = p.docked
-      ? 'Delivery complete · Tap Faster to fly'
+      ? '배달 완료 · 가속 버튼으로 이륙'
       : p.cleared || p.outside
         ? instruction()
         : `${instruction()}  ·  ${direction}${range} m`;
     const text = ttl > 0 ? message : order;
     const limit = spread ? available - 400 : available - 18;
-    c.font = '680 14px Fraunces, Georgia, serif';
+    c.font = '680 14px Fraunces, "Clouds Korean", Georgia, serif';
     const size = Math.min(14, (14 * (limit - 28)) / Math.max(1, c.measureText(text).width));
-    c.font = `680 ${size}px Fraunces, Georgia, serif`;
+    c.font = `680 ${size}px Fraunces, "Clouds Korean", Georgia, serif`;
     const span = c.measureText(text).width + 26;
     box(center - span / 2, y - 14, span, 28, 14, '#0c222edb', ttl > 0 ? accent : '#efc281ad', 1);
     label(text, center, y, size);
@@ -993,10 +993,7 @@ export function instruments(
       0,
       0.18,
       () => {
-        mission(
-          p.touring ? 'Scenic flight' : p.cleared ? 'Free flight' : 'The Brasswick Run',
-          instruction(),
-        );
+        mission(p.touring ? '관광 비행' : p.cleared ? '자유 비행' : '브래스윅 배달', instruction());
       },
       0,
       0.04 * Math.sin(Math.PI * Math.min(1, taskAge / 0.3)),
@@ -1030,7 +1027,7 @@ export function instruments(
         const x = width / 2 + Math.min(width * 0.23, Math.max(-width * 0.23, (tip.x * width) / 2));
         local(x, height * 0.84, 0, () => {
           shadow();
-          label('Descend to the ring', 0, -32, 21);
+          label('착륙 링으로 하강', 0, -32, 21);
           diamond(0, 0, 0.81);
           const a = settings.reduced ? 0 : 3 * Math.sin(time * 5);
           line(-9, 12 + a, 0, 20 + a, gold, 3);
@@ -1056,16 +1053,16 @@ export function instruments(
     }
     if (!p.dead && (!p.active || p.assist)) {
       const hint = p.assist
-        ? 'Steer to take control     ·     E   Disengage autopilot'
+        ? '조작하면 수동 전환  ·  E  자동 조종 해제'
         : p.launching
-          ? 'Turning for departure…'
+          ? '이륙 방향으로 선회 중…'
           : p.docked
-            ? 'W   Take off     ·     Esc   Controls'
+            ? 'W  이륙  ·  Esc  조작법'
             : p.cleared
-              ? 'W   Fly     ·     Esc   Controls'
+              ? 'W  비행  ·  Esc  조작법'
               : p.canTour
-                ? 'W   Fly     ·     E   Autopilot     ·     T   Scenic flight     ·     Esc   Controls'
-                : 'W   Fly     ·     E   Autopilot     ·     Esc   Controls';
+                ? 'W  비행  ·  E  자동 조종  ·  T  관광 비행  ·  Esc  조작법'
+                : 'W  비행  ·  E  자동 조종  ·  Esc  조작법';
       prompt(hint);
     }
   }
